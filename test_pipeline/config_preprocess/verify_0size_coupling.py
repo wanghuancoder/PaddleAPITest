@@ -19,9 +19,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 import numpy  # noqa: E402
-
-from tester.api_config.parser import APIConfig  # noqa: E402
-from tester.input_generation.tensor_config import TensorConfig  # noqa: E402
 from test_pipeline.config_preprocess.to_0_size_config import (  # noqa: E402
     _BROADCAST_APIS,
     _CONCAT_APIS,
@@ -30,6 +27,8 @@ from test_pipeline.config_preprocess.to_0_size_config import (  # noqa: E402
     _SKIP_ZERO_SIZE_APIS,
     get_tensor_configs,
 )
+from tester.api_config.parser import APIConfig  # noqa: E402
+from tester.input_generation.tensor_config import TensorConfig  # noqa: E402
 
 PERMUTE = "paddle.nn.functional.moe_permute"
 UNPERMUTE = "paddle.nn.functional.moe_unpermute"
@@ -190,10 +189,10 @@ def check_skip(api_config):
 CHECKERS = {
     PERMUTE: check_permute,
     UNPERMUTE: check_unpermute,
-    **{api: check_broadcast for api in _BROADCAST_APIS},
-    **{api: check_same_shape for api in _SAME_SHAPE_APIS},
-    **{api: check_concat for api in _CONCAT_APIS},
-    **{api: check_skip for api in _SKIP_ZERO_SIZE_APIS},
+    **dict.fromkeys(_BROADCAST_APIS, check_broadcast),
+    **dict.fromkeys(_SAME_SHAPE_APIS, check_same_shape),
+    **dict.fromkeys(_CONCAT_APIS, check_concat),
+    **dict.fromkeys(_SKIP_ZERO_SIZE_APIS, check_skip),
 }
 
 
@@ -205,8 +204,8 @@ def main():
     )
     args = parser.parse_args()
 
-    total = {api_name: 0 for api_name in CHECKERS}
-    violations = {api_name: 0 for api_name in CHECKERS}
+    total = dict.fromkeys(CHECKERS, 0)
+    violations = dict.fromkeys(CHECKERS, 0)
     samples = {api_name: [] for api_name in CHECKERS}
 
     for input_file in args.inputs:

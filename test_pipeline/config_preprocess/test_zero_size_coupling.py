@@ -10,14 +10,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import numpy  # noqa: E402
-
-from tester.api_config.parser import APIConfig  # noqa: E402
 from test_pipeline.config_preprocess.to_0_size_config import (  # noqa: E402
     _SKIP_ZERO_SIZE_APIS,
     get_tensor_configs,
     to_0_size_config,
 )
 from test_pipeline.config_preprocess.verify_0size_coupling import CHECKERS  # noqa: E402
+from tester.api_config.parser import APIConfig  # noqa: E402
 
 
 def variants(line: str) -> list[str]:

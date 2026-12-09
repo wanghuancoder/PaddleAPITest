@@ -594,7 +594,11 @@ def _concat_variants(api_config):
     if any(len(tensor.shape) != rank for tensor in tensor_configs):
         return
     axis = api_config.kwargs.get("axis")
-    if not isinstance(axis, int) and len(api_config.args) > 1 and isinstance(api_config.args[1], int):
+    if (
+        not isinstance(axis, int)
+        and len(api_config.args) > 1
+        and isinstance(api_config.args[1], int)
+    ):
         axis = api_config.args[1]
     if not isinstance(axis, int):
         axis = 0
@@ -615,9 +619,9 @@ def _concat_variants(api_config):
 
 _COUPLED_API_SPECS.update(
     {
-        **{api: _broadcast_variants for api in _BROADCAST_APIS},
-        **{api: _same_shape_variants for api in _SAME_SHAPE_APIS},
-        **{api: _concat_variants for api in _CONCAT_APIS},
+        **dict.fromkeys(_BROADCAST_APIS, _broadcast_variants),
+        **dict.fromkeys(_SAME_SHAPE_APIS, _same_shape_variants),
+        **dict.fromkeys(_CONCAT_APIS, _concat_variants),
     }
 )
 
