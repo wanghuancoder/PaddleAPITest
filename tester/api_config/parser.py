@@ -32,14 +32,7 @@ def _strip_trailing_comment(config):
 
 class APIConfig:
     # 兼容历史配置别名，统一交给 Paddle 原生参数名执行。
-    _KWARG_ALIASES = {
-        "paddle.Tensor.sum": {"dim": "axis"},
-        # trace 采集会沿用 torch 关键字；Paddle 对应 API 只接受 axis。
-        "paddle.cumsum": {"dim": "axis"},
-        "paddle.Tensor.cumsum": {"dim": "axis"},
-        "paddle.flip": {"dims": "axis"},
-        "paddle.Tensor.flip": {"dims": "axis"},
-    }
+    _KWARG_ALIASES = {"paddle.Tensor.sum": {"dim": "axis"}}
 
     @staticmethod
     def _memoize_paddle_places(value, memo, visited):
