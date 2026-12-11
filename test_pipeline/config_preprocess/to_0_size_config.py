@@ -1298,10 +1298,7 @@ def _gather_nd_variants(api_config):
         work_api_config = copy.deepcopy(api_config)
         get_tensor_configs(work_api_config)[1].shape[axis] = 0
         work_tensors = get_tensor_configs(work_api_config)
-        if (
-            _gather_nd_output_numel(work_tensors[0], work_tensors[1])
-            > _GATHER_ND_MAX_OUTPUT_NUMEL
-        ):
+        if _gather_nd_output_numel(work_tensors[0], work_tensors[1]) > _GATHER_ND_MAX_OUTPUT_NUMEL:
             continue
         yield str(work_api_config)
 
